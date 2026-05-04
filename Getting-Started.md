@@ -30,13 +30,15 @@ If you have an existing Vercel project with firewall rules, start by using the `
 npx vercel-doorman download
 ```
 
-This generates a `vercel-firewall.config.json` file with your existing configuration. When Cloudflare support lands, run `npx vercel-doorman download --provider cloudflare` to pull your Cloudflare WAF configuration into the same project.
+This generates a `.doorman.json` file with your existing configuration. When Cloudflare support lands, run `npx vercel-doorman download --provider cloudflare` to pull your Cloudflare WAF configuration into the same project.
+
+> **Note:** If you have an existing `vercel-firewall.config.json`, Doorman will still find and use it automatically. The new default filename is `.doorman.json` but both are supported.
 
 ## Basic Usage
 
 ### 1. Create a Configuration File
 
-Ensure you have a `vercel-firewall.config.json` file in your project root:
+Ensure you have a `.doorman.json` file in your project root:
 
 ```json
 {

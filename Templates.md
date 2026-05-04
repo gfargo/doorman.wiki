@@ -72,7 +72,7 @@ Blocks traffic from countries under US Treasury OFAC sanctions.
 
 ## Customizing Templates
 
-After adding a template, you can customize the generated rules in your `vercel-firewall.config.json`:
+After adding a template, you can customize the generated rules in your `.doorman.json`:
 
 1. **Modify conditions** — Adjust matching criteria
 2. **Change actions** — Switch from `deny` to `challenge` or `log`

@@ -12,7 +12,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'vercel-firewall.config.json'
+      - '.doorman.json'
 
 jobs:
   deploy:
@@ -44,7 +44,7 @@ name: Firewall PR Check
 on:
   pull_request:
     paths:
-      - 'vercel-firewall.config.json'
+      - '.doorman.json'
 
 jobs:
   validate:

@@ -71,7 +71,7 @@ vercel-doorman init --provider cloudflare --interactive
 
 This validates your credentials, tests API connectivity, and creates a configuration file.
 
-Or create `vercel-firewall.config.json` manually:
+Or create `.doorman.json` manually:
 
 ```json
 {
