@@ -12,3 +12,5 @@
 
 **Guides**
 - [[CI-CD Integration]]
+- [[Cloudflare Setup]]
+- [[Cloudflare Migration]]
