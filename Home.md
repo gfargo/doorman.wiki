@@ -28,7 +28,7 @@ Vercel Doorman lets you manage Vercel Firewall and Cloudflare WAF rules as code.
 | Provider | Status | Features |
 |---|---|---|
 | Vercel Firewall | Stable | Full CRUD, sync, validation, templates |
-| Cloudflare WAF | Beta | Rulesets, rules, Lists API, rule translation |
+| Cloudflare WAF | Stable | Rulesets, rules, Lists API, rule translation |
 
 ## Getting Help
 

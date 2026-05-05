@@ -20,7 +20,7 @@ pnpm add vercel-doorman
 bun add vercel-doorman
 ```
 
-> **Doorman 2.0 Preview:** Cloudflare WAF support ships with Doorman 2.0. Install the CLI today and you'll be able to target `--provider cloudflare` as soon as the release is live.
+> **Tip:** Doorman 2.0 supports both Vercel Firewall and Cloudflare WAF. Use `--provider cloudflare` to target Cloudflare.
 
 ## Existing Projects
 
