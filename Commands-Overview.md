@@ -138,6 +138,54 @@ npx vercel-doorman add --name "Test Rule" --field path --op eq --value "/test" -
 - Detects duplicate rule names and warns
 - Supports all condition types, operators, and actions
 
+### `remove` — Delete Rules from CLI
+
+Remove firewall rules or IP entries by name, ID, or interactive selection. Aliases: `rm`, `delete`.
+
+```bash
+# Remove by name
+npx vercel-doorman remove --name "Block Admin Access"
+
+# Remove by ID
+npx vercel-doorman remove --id rule_block_admin_access
+
+# Remove multiple rules by ID
+npx vercel-doorman remove --id rule_one --id rule_two
+
+# Remove IP rule
+npx vercel-doorman remove ip --ip 192.168.1.100/32
+
+# Interactive selection (pick from list)
+npx vercel-doorman remove --interactive
+
+# Remove all disabled rules
+npx vercel-doorman remove --disabled
+
+# Remove all rules (requires confirmation)
+npx vercel-doorman remove --all
+
+# Dry run (show what would be removed)
+npx vercel-doorman remove --name "Old Rule" --dry-run
+```
+
+**Options:**
+- `type` — What to remove: `rule` (default) or `ip`
+- `--interactive, -i` — Select rules to remove from a list
+- `--name, -n` — Remove rule by name (exact match)
+- `--id` — Remove rule by ID (supports multiple)
+- `--ip` — Remove IP rule by IP address
+- `--disabled` — Remove all disabled (`active: false`) rules
+- `--all` — Remove all rules (requires confirmation)
+- `--force, -f` — Skip confirmation prompt
+- `--config, -c` — Config file path
+- `--dry-run, -d` — Preview without writing
+
+**Features:**
+- Confirmation prompt before removal (skip with `--force`)
+- Fuzzy name matching suggests alternatives when exact match fails
+- Backup suggestion for bulk removal operations
+- Warns when config will have empty rules after removal
+
 ### `template` — Add Rule Templates
 
 Add predefined rule templates to your configuration.
