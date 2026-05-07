@@ -53,7 +53,22 @@ Replace `prj_` and `team_` with your actual [projectId](https://vercel.com/docs/
 
 ### 2. Add Firewall Rules
 
-You can add rules in two ways:
+You can add rules in several ways:
+
+#### Using the `add` Command (Recommended)
+
+The fastest way to add rules from the command line:
+
+```bash
+# Interactive mode — guided prompts walk you through it
+npx vercel-doorman add --interactive
+
+# Inline mode — one-liner for scripting
+npx vercel-doorman add --name "Block Admin" --field path --op pre --value "/admin" --action deny
+
+# Add an IP blocking rule
+npx vercel-doorman add ip --ip 192.168.1.100/32 --notes "Blocked for abuse"
+```
 
 #### Using Templates
 

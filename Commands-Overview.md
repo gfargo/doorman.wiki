@@ -88,6 +88,56 @@ npx vercel-doorman validate --provider cloudflare --strict
 - `--config, -c` — Path to config file
 - `--verbose, -v` — Show detailed results
 
+### `add` — Create Rules from CLI
+
+Add new firewall rules directly from the command line without manually editing `.doorman.json`.
+
+```bash
+# Interactive mode (guided prompts)
+npx vercel-doorman add --interactive
+
+# Inline mode (single command)
+npx vercel-doorman add --name "Block Admin" --field path --op pre --value "/admin" --action deny
+
+# Add IP blocking rule
+npx vercel-doorman add ip --ip 192.168.1.100/32 --notes "Blocked for abuse"
+
+# Rate limiting
+npx vercel-doorman add --name "Rate Limit API" --field path --op pre --value "/api" --action rate_limit --requests 100 --window 60s
+
+# Preview without writing
+npx vercel-doorman add --name "Test Rule" --field path --op eq --value "/test" --action deny --dry-run
+```
+
+**Options:**
+- `type` — Rule type: `rule` (default) or `ip`
+- `--interactive, -i` — Guided prompts for rule creation
+- `--name, -n` — Rule name (required for inline mode)
+- `--description` — Rule description
+- `--field` — Condition field type (`path`, `method`, `user_agent`, `ip_address`, etc.)
+- `--op` — Operator (`eq`, `pre`, `suf`, `sub`, `inc`, `re`, `ex`, `nex`)
+- `--value` — Match value (comma-separated for arrays with `inc` operator)
+- `--key` — Header/query/cookie key (required for those types)
+- `--neg` — Negate the condition
+- `--action, -a` — Action type (`deny`, `challenge`, `rate_limit`, `redirect`, `log`, `bypass`)
+- `--active` — Enable rule immediately (default: true)
+- `--requests` — Rate limit: max requests
+- `--window` — Rate limit: time window (e.g., `60s`, `5m`)
+- `--duration` — Action duration (e.g., `1h`, `permanent`)
+- `--location` — Redirect URL
+- `--permanent` — Use 301 redirect instead of 302
+- `--ip` — IP address or CIDR (for IP rules)
+- `--hostname` — Hostname for IP rules (default: `*`)
+- `--notes` — Notes for IP rules
+- `--config, -c` — Config file path
+- `--dry-run, -d` — Preview without writing
+
+**Features:**
+- Auto-generates rule IDs from names (e.g., "Block Admin" → `rule_block_admin`)
+- Validates rules against the schema before saving
+- Detects duplicate rule names and warns
+- Supports all condition types, operators, and actions
+
 ### `template` — Add Rule Templates
 
 Add predefined rule templates to your configuration.
@@ -220,10 +270,13 @@ Instead of passing command-line arguments, set these environment variables:
 # 1. Initialize project
 npx vercel-doorman init security-focused
 
-# 2. Watch for changes during development
+# 2. Add rules interactively
+npx vercel-doorman add --interactive
+
+# 3. Watch for changes during development
 npx vercel-doorman watch
 
-# 3. Check status periodically
+# 4. Check status periodically
 npx vercel-doorman status
 ```
 
