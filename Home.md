@@ -1,6 +1,6 @@
-# Vercel Doorman Documentation
+# Doorman Documentation
 
-Welcome to the Vercel Doorman documentation. Doorman is a CLI tool for managing firewall rules as code across multiple providers, enabling Infrastructure as Code (IaC) for your security configuration.
+Welcome to the Doorman documentation. Doorman is a CLI tool for managing firewall rules as code across multiple providers, enabling Infrastructure as Code (IaC) for your security configuration.
 
 ## Quick Links
 
@@ -10,9 +10,9 @@ Welcome to the Vercel Doorman documentation. Doorman is a CLI tool for managing 
 - [[Templates]] — Pre-built rule templates for common security patterns
 - [[Examples]] — Real-world configuration examples
 
-## What is Vercel Doorman?
+## What is Doorman?
 
-Vercel Doorman lets you manage Vercel Firewall and Cloudflare WAF rules as code. Define your security rules in a JSON configuration file, version control them with Git, validate them in CI, and deploy them automatically.
+Doorman lets you manage Vercel Firewall and Cloudflare WAF rules as code. Define your security rules in a JSON configuration file, version control them with Git, validate them in CI, and deploy them automatically.
 
 ### Key Features
 
@@ -32,6 +32,6 @@ Vercel Doorman lets you manage Vercel Firewall and Cloudflare WAF rules as code.
 
 ## Getting Help
 
-- [GitHub Repository](https://github.com/gfargo/vercel-doorman)
-- [GitHub Issues](https://github.com/gfargo/vercel-doorman/issues)
-- [npm Package](https://www.npmjs.com/package/vercel-doorman)
+- [GitHub Repository](https://github.com/gfargo/doorman)
+- [GitHub Issues](https://github.com/gfargo/doorman/issues)
+- [npm Package](https://www.npmjs.com/package/@gfargo/doorman)

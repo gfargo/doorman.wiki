@@ -1,6 +1,6 @@
 # Commands Overview
 
-Vercel Doorman provides a comprehensive set of CLI commands for managing firewall rules across providers.
+Doorman provides a comprehensive set of CLI commands for managing firewall rules across providers.
 
 ## Core Commands
 
@@ -10,16 +10,16 @@ List current active rules or a specific version.
 
 ```bash
 # List current active rules
-npx vercel-doorman list
+npx @gfargo/doorman list
 
 # List rules from a specific version
-npx vercel-doorman list 1
+npx @gfargo/doorman list 1
 
 # List specific version in JSON format
-npx vercel-doorman list 2 --format json
+npx @gfargo/doorman list 2 --format json
 
 # Provider-specific
-npx vercel-doorman list --provider cloudflare --verbose
+npx @gfargo/doorman list --provider cloudflare --verbose
 ```
 
 ### `sync` — Deploy Configuration
@@ -28,14 +28,14 @@ Synchronize your local configuration with the remote provider.
 
 ```bash
 # Auto-detect provider
-npx vercel-doorman sync
+npx @gfargo/doorman sync
 
 # With explicit token
-npx vercel-doorman sync --token YOUR_TOKEN
+npx @gfargo/doorman sync --token YOUR_TOKEN
 
 # Provider-specific
-npx vercel-doorman sync --provider cloudflare
-npx vercel-doorman sync --provider vercel --config production.config.json
+npx @gfargo/doorman sync --provider cloudflare
+npx @gfargo/doorman sync --provider vercel --config production.config.json
 ```
 
 **Options:**
@@ -51,16 +51,16 @@ Download firewall rules from your provider to a local config file.
 
 ```bash
 # Preview changes without modifying config
-npx vercel-doorman download --dry-run
+npx @gfargo/doorman download --dry-run
 
 # Download and update config
-npx vercel-doorman download
+npx @gfargo/doorman download
 
 # Download specific version
-npx vercel-doorman download 1
+npx @gfargo/doorman download 1
 
 # Provider-specific
-npx vercel-doorman download --provider cloudflare
+npx @gfargo/doorman download --provider cloudflare
 ```
 
 **Options:**
@@ -75,13 +75,13 @@ npx vercel-doorman download --provider cloudflare
 Check your configuration file for errors.
 
 ```bash
-npx vercel-doorman validate
+npx @gfargo/doorman validate
 
 # Show detailed validation results
-npx vercel-doorman validate --verbose
+npx @gfargo/doorman validate --verbose
 
 # Provider-specific validation
-npx vercel-doorman validate --provider cloudflare --strict
+npx @gfargo/doorman validate --provider cloudflare --strict
 ```
 
 **Options:**
@@ -94,19 +94,19 @@ Add new firewall rules directly from the command line without manually editing `
 
 ```bash
 # Interactive mode (guided prompts)
-npx vercel-doorman add --interactive
+npx @gfargo/doorman add --interactive
 
 # Inline mode (single command)
-npx vercel-doorman add --name "Block Admin" --field path --op pre --value "/admin" --action deny
+npx @gfargo/doorman add --name "Block Admin" --field path --op pre --value "/admin" --action deny
 
 # Add IP blocking rule
-npx vercel-doorman add ip --ip 192.168.1.100/32 --notes "Blocked for abuse"
+npx @gfargo/doorman add ip --ip 192.168.1.100/32 --notes "Blocked for abuse"
 
 # Rate limiting
-npx vercel-doorman add --name "Rate Limit API" --field path --op pre --value "/api" --action rate_limit --requests 100 --window 60s
+npx @gfargo/doorman add --name "Rate Limit API" --field path --op pre --value "/api" --action rate_limit --requests 100 --window 60s
 
 # Preview without writing
-npx vercel-doorman add --name "Test Rule" --field path --op eq --value "/test" --action deny --dry-run
+npx @gfargo/doorman add --name "Test Rule" --field path --op eq --value "/test" --action deny --dry-run
 ```
 
 **Options:**
@@ -144,28 +144,28 @@ Remove firewall rules or IP entries by name, ID, or interactive selection. Alias
 
 ```bash
 # Remove by name
-npx vercel-doorman remove --name "Block Admin Access"
+npx @gfargo/doorman remove --name "Block Admin Access"
 
 # Remove by ID
-npx vercel-doorman remove --id rule_block_admin_access
+npx @gfargo/doorman remove --id rule_block_admin_access
 
 # Remove multiple rules by ID
-npx vercel-doorman remove --id rule_one --id rule_two
+npx @gfargo/doorman remove --id rule_one --id rule_two
 
 # Remove IP rule
-npx vercel-doorman remove ip --ip 192.168.1.100/32
+npx @gfargo/doorman remove ip --ip 192.168.1.100/32
 
 # Interactive selection (pick from list)
-npx vercel-doorman remove --interactive
+npx @gfargo/doorman remove --interactive
 
 # Remove all disabled rules
-npx vercel-doorman remove --disabled
+npx @gfargo/doorman remove --disabled
 
 # Remove all rules (requires confirmation)
-npx vercel-doorman remove --all
+npx @gfargo/doorman remove --all
 
 # Dry run (show what would be removed)
-npx vercel-doorman remove --name "Old Rule" --dry-run
+npx @gfargo/doorman remove --name "Old Rule" --dry-run
 ```
 
 **Options:**
@@ -192,13 +192,13 @@ Add predefined rule templates to your configuration.
 
 ```bash
 # List available templates
-npx vercel-doorman template
+npx @gfargo/doorman template
 
 # Add specific template
-npx vercel-doorman template wordpress
-npx vercel-doorman template ai-bots
-npx vercel-doorman template bad-bots
-npx vercel-doorman template block-ofac-sanctioned-countries
+npx @gfargo/doorman template wordpress
+npx @gfargo/doorman template ai-bots
+npx @gfargo/doorman template bad-bots
+npx @gfargo/doorman template block-ofac-sanctioned-countries
 ```
 
 **Available Templates:**
@@ -213,13 +213,13 @@ npx vercel-doorman template block-ofac-sanctioned-countries
 
 ```bash
 # Interactive setup
-npx vercel-doorman init --interactive
+npx @gfargo/doorman init --interactive
 
 # With template
-npx vercel-doorman init security-focused
+npx @gfargo/doorman init security-focused
 
 # Cloudflare project
-npx vercel-doorman init --provider cloudflare --interactive
+npx @gfargo/doorman init --provider cloudflare --interactive
 ```
 
 Templates: `empty`, `basic`, `security-focused`
@@ -227,8 +227,8 @@ Templates: `empty`, `basic`, `security-focused`
 ### `status` — Quick Health Check
 
 ```bash
-npx vercel-doorman status
-npx vercel-doorman status --provider cloudflare
+npx @gfargo/doorman status
+npx @gfargo/doorman status --provider cloudflare
 ```
 
 Shows sync status, connection health, configuration health score, and pending changes.
@@ -237,21 +237,21 @@ Shows sync status, connection health, configuration health score, and pending ch
 
 ```bash
 # Show differences between local and remote
-npx vercel-doorman diff
+npx @gfargo/doorman diff
 
 # JSON output for CI/CD
-npx vercel-doorman diff --format json
+npx @gfargo/doorman diff --format json
 
 # Cross-provider comparison
-npx vercel-doorman diff --source vercel --target cloudflare
+npx @gfargo/doorman diff --source vercel --target cloudflare
 ```
 
 ### `watch` — Continuous Sync
 
 ```bash
-npx vercel-doorman watch
-npx vercel-doorman watch --interval 2000
-npx vercel-doorman watch --provider cloudflare
+npx @gfargo/doorman watch
+npx @gfargo/doorman watch --interval 2000
+npx @gfargo/doorman watch --provider cloudflare
 ```
 
 Watches your config file for changes and automatically syncs.
@@ -260,28 +260,28 @@ Watches your config file for changes and automatically syncs.
 
 ```bash
 # Create backup
-npx vercel-doorman backup
+npx @gfargo/doorman backup
 
 # List backups
-npx vercel-doorman backup --list
+npx @gfargo/doorman backup --list
 
 # Restore from backup
-npx vercel-doorman backup --restore backup-file.json
+npx @gfargo/doorman backup --restore backup-file.json
 ```
 
 ### `export` — Multi-Format Export
 
 ```bash
-npx vercel-doorman export --format json
-npx vercel-doorman export --format yaml
-npx vercel-doorman export --format terraform
-npx vercel-doorman export --format markdown
+npx @gfargo/doorman export --format json
+npx @gfargo/doorman export --format yaml
+npx @gfargo/doorman export --format terraform
+npx @gfargo/doorman export --format markdown
 ```
 
 ### `setup` — Show Setup Guide
 
 ```bash
-npx vercel-doorman setup
+npx @gfargo/doorman setup
 ```
 
 Displays an interactive setup guide for new users.
@@ -316,48 +316,48 @@ Instead of passing command-line arguments, set these environment variables:
 
 ```bash
 # 1. Initialize project
-npx vercel-doorman init security-focused
+npx @gfargo/doorman init security-focused
 
 # 2. Add rules interactively
-npx vercel-doorman add --interactive
+npx @gfargo/doorman add --interactive
 
 # 3. Watch for changes during development
-npx vercel-doorman watch
+npx @gfargo/doorman watch
 
 # 4. Check status periodically
-npx vercel-doorman status
+npx @gfargo/doorman status
 ```
 
 ### Production Workflow
 
 ```bash
 # 1. Create backup before changes
-npx vercel-doorman backup
+npx @gfargo/doorman backup
 
 # 2. Check what will change
-npx vercel-doorman diff
+npx @gfargo/doorman diff
 
 # 3. Validate configuration
-npx vercel-doorman validate
+npx @gfargo/doorman validate
 
 # 4. Apply changes
-npx vercel-doorman sync
+npx @gfargo/doorman sync
 
 # 5. Verify sync completed
-npx vercel-doorman status
+npx @gfargo/doorman status
 ```
 
 ### CI/CD Integration
 
 ```bash
 # Validate in CI
-npx vercel-doorman validate --config production.config.json
+npx @gfargo/doorman validate --config production.config.json
 
 # Check for changes (JSON output for parsing)
-npx vercel-doorman diff --format json
+npx @gfargo/doorman diff --format json
 
 # Deploy changes
-npx vercel-doorman sync --config production.config.json
+npx @gfargo/doorman sync --config production.config.json
 ```
 
 ## Related Pages

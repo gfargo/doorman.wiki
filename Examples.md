@@ -1,6 +1,6 @@
 # Examples
 
-Real-world configuration examples for common firewall scenarios. All examples are available in the [examples folder on GitHub](https://github.com/gfargo/vercel-doorman/tree/main/examples).
+Real-world configuration examples for common firewall scenarios. All examples are available in the [examples folder on GitHub](https://github.com/gfargo/doorman/tree/main/examples).
 
 ## Basic Protection
 
@@ -25,7 +25,7 @@ Block specific IP addresses or ranges:
 }
 ```
 
-[View full example →](https://github.com/gfargo/vercel-doorman/blob/main/examples/ip-block.json)
+[View full example →](https://github.com/gfargo/doorman/blob/main/examples/ip-block.json)
 
 ### Path Protection
 
@@ -52,7 +52,7 @@ Secure specific URL paths:
 }
 ```
 
-[View full example →](https://github.com/gfargo/vercel-doorman/blob/main/examples/path-protection.json)
+[View full example →](https://github.com/gfargo/doorman/blob/main/examples/path-protection.json)
 
 ### Geo-Blocking
 
@@ -83,7 +83,7 @@ Country-based access control:
 }
 ```
 
-[View full example →](https://github.com/gfargo/vercel-doorman/blob/main/examples/geo-blocking.json)
+[View full example →](https://github.com/gfargo/doorman/blob/main/examples/geo-blocking.json)
 
 ### Method Restriction
 
@@ -111,7 +111,7 @@ Limit HTTP methods on specific paths:
 }
 ```
 
-[View full example →](https://github.com/gfargo/vercel-doorman/blob/main/examples/method-restriction.json)
+[View full example →](https://github.com/gfargo/doorman/blob/main/examples/method-restriction.json)
 
 ## Advanced Security
 
@@ -146,7 +146,7 @@ Prevent abuse through rate limits:
 }
 ```
 
-[View full example →](https://github.com/gfargo/vercel-doorman/blob/main/examples/rate-limiting.json)
+[View full example →](https://github.com/gfargo/doorman/blob/main/examples/rate-limiting.json)
 
 ### Challenge Rules
 
@@ -173,19 +173,19 @@ Bot prevention with browser challenges:
 }
 ```
 
-[View full example →](https://github.com/gfargo/vercel-doorman/blob/main/examples/challenge-rules.json)
+[View full example →](https://github.com/gfargo/doorman/blob/main/examples/challenge-rules.json)
 
 ### Redirect Rules
 
 Traffic redirection:
 
-[View full example →](https://github.com/gfargo/vercel-doorman/blob/main/examples/redirect-rules.json)
+[View full example →](https://github.com/gfargo/doorman/blob/main/examples/redirect-rules.json)
 
 ### Conditional Rules
 
 Complex condition group combinations:
 
-[View full example →](https://github.com/gfargo/vercel-doorman/blob/main/examples/conditional-rules.json)
+[View full example →](https://github.com/gfargo/doorman/blob/main/examples/conditional-rules.json)
 
 ## Specialized Rules
 
@@ -193,19 +193,19 @@ Complex condition group combinations:
 
 Filter by browser or client type:
 
-[View full example →](https://github.com/gfargo/vercel-doorman/blob/main/examples/user-agent-filtering.json)
+[View full example →](https://github.com/gfargo/doorman/blob/main/examples/user-agent-filtering.json)
 
 ### Header-Based Rules
 
 Rules based on HTTP headers:
 
-[View full example →](https://github.com/gfargo/vercel-doorman/blob/main/examples/header-based-rules.json)
+[View full example →](https://github.com/gfargo/doorman/blob/main/examples/header-based-rules.json)
 
 ### Mixed Rules
 
 Multiple protection layers in a single configuration:
 
-[View full example →](https://github.com/gfargo/vercel-doorman/blob/main/examples/mixed-rules.json)
+[View full example →](https://github.com/gfargo/doorman/blob/main/examples/mixed-rules.json)
 
 ## Related Pages
 

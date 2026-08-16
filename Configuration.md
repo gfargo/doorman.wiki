@@ -1,6 +1,6 @@
 # Configuration
 
-Vercel Doorman uses a JSON configuration file to define your firewall rules. The configuration is validated using JSON Schema and provides full TypeScript support.
+Doorman uses a JSON configuration file to define your firewall rules. The configuration is validated using JSON Schema and provides full TypeScript support.
 
 ## Schema URL
 

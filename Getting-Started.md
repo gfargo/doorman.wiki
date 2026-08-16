@@ -1,23 +1,23 @@
 # Getting Started
 
-Get up and running with Vercel Doorman in just a few minutes.
+Get up and running with Doorman in just a few minutes.
 
 ## Installation
 
-Install Vercel Doorman using your preferred package manager:
+Install Doorman using your preferred package manager:
 
 ```bash
 # npm
-npm install vercel-doorman
+npm install @gfargo/doorman
 
 # yarn
-yarn add vercel-doorman
+yarn add @gfargo/doorman
 
 # pnpm
-pnpm add vercel-doorman
+pnpm add @gfargo/doorman
 
 # bun
-bun add vercel-doorman
+bun add @gfargo/doorman
 ```
 
 > **Tip:** Doorman 2.0 supports both Vercel Firewall and Cloudflare WAF. Use `--provider cloudflare` to target Cloudflare.
@@ -27,10 +27,10 @@ bun add vercel-doorman
 If you have an existing Vercel project with firewall rules, start by using the `download` command to set up your local configuration:
 
 ```bash
-npx vercel-doorman download
+npx @gfargo/doorman download
 ```
 
-This generates a `.doorman.json` file with your existing configuration. When Cloudflare support lands, run `npx vercel-doorman download --provider cloudflare` to pull your Cloudflare WAF configuration into the same project.
+This generates a `.doorman.json` file with your existing configuration. To pull your Cloudflare WAF configuration into the same project, run `npx @gfargo/doorman download --provider cloudflare`.
 
 > **Note:** If you have an existing `vercel-firewall.config.json`, Doorman will still find and use it automatically. The new default filename is `.doorman.json` but both are supported.
 
@@ -61,13 +61,13 @@ The fastest way to add rules from the command line:
 
 ```bash
 # Interactive mode — guided prompts walk you through it
-npx vercel-doorman add --interactive
+npx @gfargo/doorman add --interactive
 
 # Inline mode — one-liner for scripting
-npx vercel-doorman add --name "Block Admin" --field path --op pre --value "/admin" --action deny
+npx @gfargo/doorman add --name "Block Admin" --field path --op pre --value "/admin" --action deny
 
 # Add an IP blocking rule
-npx vercel-doorman add ip --ip 192.168.1.100/32 --notes "Blocked for abuse"
+npx @gfargo/doorman add ip --ip 192.168.1.100/32 --notes "Blocked for abuse"
 ```
 
 #### Using Templates
@@ -76,13 +76,13 @@ Use the `template` command to add predefined rules:
 
 ```bash
 # List available templates
-npx vercel-doorman template
+npx @gfargo/doorman template
 
 # Add WordPress protection
-npx vercel-doorman template wordpress
+npx @gfargo/doorman template wordpress
 
 # Block AI bots
-npx vercel-doorman template ai-bots
+npx @gfargo/doorman template ai-bots
 ```
 
 #### Manual Configuration
@@ -125,12 +125,12 @@ Add rules directly to your config file:
 - **Actions** — Define response (`deny`, `challenge`, `rateLimit`, `rewrite`)
 - **Metadata** — Rule information (`name`, `description`, `active`)
 
-For more examples and templates, visit the [examples folder on GitHub](https://github.com/gfargo/vercel-doorman/tree/main/examples).
+For more examples and templates, visit the [examples folder on GitHub](https://github.com/gfargo/doorman/tree/main/examples).
 
 ### 3. Sync Your Rules
 
 ```bash
-npx vercel-doorman sync --token YOUR_VERCEL_API_TOKEN
+npx @gfargo/doorman sync --token YOUR_VERCEL_API_TOKEN
 ```
 
 This applies your firewall rules to your Vercel project. Learn [how to create and use a Vercel API token](https://vercel.com/guides/how-do-i-use-a-vercel-api-access-token).
@@ -142,10 +142,10 @@ Add convenience scripts to your `package.json`:
 ```json
 {
   "scripts": {
-    "firewall:list": "vercel-doorman list",
-    "firewall:download": "vercel-doorman download",
-    "firewall:sync": "vercel-doorman sync",
-    "firewall:validate": "vercel-doorman validate"
+    "firewall:list": "doorman list",
+    "firewall:download": "doorman download",
+    "firewall:sync": "doorman sync",
+    "firewall:validate": "doorman validate"
   }
 }
 ```

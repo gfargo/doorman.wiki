@@ -1,15 +1,15 @@
 # Templates
 
-Vercel Doorman includes pre-built rule templates for common security patterns. Templates save time by providing battle-tested configurations you can add with a single command.
+Doorman includes pre-built rule templates for common security patterns. Templates save time by providing battle-tested configurations you can add with a single command.
 
 ## Using Templates
 
 ```bash
 # List all available templates
-npx vercel-doorman template
+npx @gfargo/doorman template
 
 # Add a specific template
-npx vercel-doorman template <template-name>
+npx @gfargo/doorman template <template-name>
 ```
 
 Templates are added to your existing configuration file. You can customize the rules after adding them.
@@ -21,7 +21,7 @@ Templates are added to your existing configuration file. You can customize the r
 Blocks common malicious bot user agents that are known to scrape, spam, or attack websites.
 
 ```bash
-npx vercel-doorman template bad-bots
+npx @gfargo/doorman template bad-bots
 ```
 
 Blocks user agents matching patterns like:
@@ -35,7 +35,7 @@ Blocks user agents matching patterns like:
 Blocks AI training crawlers and scrapers that may use your content without permission.
 
 ```bash
-npx vercel-doorman template ai-bots
+npx @gfargo/doorman template ai-bots
 ```
 
 Blocks crawlers from:
@@ -50,7 +50,7 @@ Blocks crawlers from:
 Blocks requests targeting WordPress-specific paths. Useful for non-WordPress sites that receive WordPress-targeted attacks.
 
 ```bash
-npx vercel-doorman template wordpress
+npx @gfargo/doorman template wordpress
 ```
 
 Blocks paths like:
@@ -65,7 +65,7 @@ Blocks paths like:
 Blocks traffic from OFAC-sanctioned countries for regulatory compliance.
 
 ```bash
-npx vercel-doorman template block-ofac-sanctioned-countries
+npx @gfargo/doorman template block-ofac-sanctioned-countries
 ```
 
 Blocks traffic from countries under US Treasury OFAC sanctions.
@@ -81,7 +81,7 @@ After adding a template, you can customize the generated rules in your `.doorman
 
 ## Creating Custom Templates
 
-Templates are defined in the [templates directory](https://github.com/gfargo/vercel-doorman/tree/main/src/lib/templates/rules) of the source code. Each template exports a set of rules following the standard rule format.
+Templates are defined in the [templates directory](https://github.com/gfargo/doorman/tree/main/src/lib/templates/rules) of the source code. Each template exports a set of rules following the standard rule format.
 
 ## Related Pages
 

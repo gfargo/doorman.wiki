@@ -1,6 +1,6 @@
 # CI/CD Integration
 
-Vercel Doorman is designed for automated deployment pipelines. This guide covers integrating Doorman into your CI/CD workflow.
+Doorman is designed for automated deployment pipelines. This guide covers integrating Doorman into your CI/CD workflow.
 
 ## GitHub Actions
 
@@ -24,13 +24,13 @@ jobs:
         with:
           node-version: 20
 
-      - run: npm install -g vercel-doorman
+      - run: npm install -g @gfargo/doorman
 
       - name: Validate configuration
-        run: vercel-doorman validate
+        run: doorman validate
 
       - name: Deploy firewall rules
-        run: vercel-doorman sync
+        run: doorman sync
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
@@ -56,13 +56,13 @@ jobs:
         with:
           node-version: 20
 
-      - run: npm install -g vercel-doorman
+      - run: npm install -g @gfargo/doorman
 
       - name: Validate configuration
-        run: vercel-doorman validate --verbose
+        run: doorman validate --verbose
 
       - name: Show diff
-        run: vercel-doorman diff --format json
+        run: doorman diff --format json
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
@@ -85,20 +85,20 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm install -g vercel-doorman
+      - run: npm install -g @gfargo/doorman
 
       - name: Validate all configs
         run: |
-          vercel-doorman validate --config vercel.config.json
-          vercel-doorman validate --config cloudflare.config.json
+          doorman validate --config vercel.config.json
+          doorman validate --config cloudflare.config.json
 
       - name: Deploy to Vercel
-        run: vercel-doorman sync --config vercel.config.json --provider vercel
+        run: doorman sync --config vercel.config.json --provider vercel
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
 
       - name: Deploy to Cloudflare
-        run: vercel-doorman sync --config cloudflare.config.json --provider cloudflare
+        run: doorman sync --config cloudflare.config.json --provider cloudflare
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
 ```
@@ -118,7 +118,7 @@ Never commit API tokens. Use your CI provider's secrets management:
 Always validate your configuration before deploying:
 
 ```bash
-vercel-doorman validate --strict
+doorman validate --strict
 ```
 
 The `--strict` flag catches warnings that might indicate issues.
@@ -128,8 +128,8 @@ The `--strict` flag catches warnings that might indicate issues.
 Use `--dry-run` in pull request checks to preview changes without applying them:
 
 ```bash
-vercel-doorman download --dry-run
-vercel-doorman diff --format json
+doorman download --dry-run
+doorman diff --format json
 ```
 
 ### Backup Before Deploy
@@ -137,8 +137,8 @@ vercel-doorman diff --format json
 Create a backup before applying changes in production:
 
 ```bash
-vercel-doorman backup --name "pre-deploy-$(date +%Y%m%d)"
-vercel-doorman sync
+doorman backup --name "pre-deploy-$(date +%Y%m%d)"
+doorman sync
 ```
 
 ## Related Pages

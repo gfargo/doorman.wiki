@@ -1,6 +1,6 @@
 # Cloudflare Setup
 
-Complete guide for setting up Vercel Doorman with Cloudflare WAF.
+Complete guide for setting up Doorman with Cloudflare WAF.
 
 > **Status:** Cloudflare support is production-ready with comprehensive error handling, validation, and rule translation.
 
@@ -8,7 +8,7 @@ Complete guide for setting up Vercel Doorman with Cloudflare WAF.
 
 - Cloudflare account with at least one domain
 - Node.js 18+ installed
-- Vercel Doorman installed (`npm install -g vercel-doorman`)
+- Doorman installed (`npm install -g @gfargo/doorman`)
 
 ## Get Your Credentials
 
@@ -66,7 +66,7 @@ CLOUDFLARE_ACCOUNT_ID=your_account_id_here
 ## Initialize Your Project
 
 ```bash
-vercel-doorman init --provider cloudflare --interactive
+doorman init --provider cloudflare --interactive
 ```
 
 This validates your credentials, tests API connectivity, and creates a configuration file.
@@ -94,38 +94,38 @@ Add a template or write rules by hand:
 
 ```bash
 # Add bot protection
-vercel-doorman template add bad-bots --provider cloudflare
+doorman template add bad-bots --provider cloudflare
 
 # Add AI bot blocking
-vercel-doorman template add ai-bots --provider cloudflare
+doorman template add ai-bots --provider cloudflare
 
 # Add WordPress protection
-vercel-doorman template add wordpress --provider cloudflare
+doorman template add wordpress --provider cloudflare
 ```
 
 ## Deploy
 
 ```bash
 # Preview what will change
-vercel-doorman diff --provider cloudflare
+doorman diff --provider cloudflare
 
 # Deploy rules
-vercel-doorman sync --provider cloudflare
+doorman sync --provider cloudflare
 
 # Verify deployment
-vercel-doorman status --provider cloudflare
+doorman status --provider cloudflare
 ```
 
 ## Day-to-Day Commands
 
 ```bash
-vercel-doorman status --provider cloudflare    # Check sync status and health
-vercel-doorman list --provider cloudflare      # List deployed rules
-vercel-doorman diff --provider cloudflare      # Preview pending changes
-vercel-doorman sync --provider cloudflare      # Deploy changes
-vercel-doorman validate                        # Validate config syntax
-vercel-doorman backup                          # Create a backup
-vercel-doorman watch --provider cloudflare     # Auto-sync on file changes
+doorman status --provider cloudflare    # Check sync status and health
+doorman list --provider cloudflare      # List deployed rules
+doorman diff --provider cloudflare      # Preview pending changes
+doorman sync --provider cloudflare      # Deploy changes
+doorman validate                        # Validate config syntax
+doorman backup                          # Create a backup
+doorman watch --provider cloudflare     # Auto-sync on file changes
 ```
 
 ## Advanced Configuration
@@ -135,8 +135,8 @@ vercel-doorman watch --provider cloudflare     # Auto-sync on file changes
 Create separate config files per zone:
 
 ```bash
-vercel-doorman init --provider cloudflare --config zone1.config.json
-vercel-doorman init --provider cloudflare --config zone2.config.json
+doorman init --provider cloudflare --config zone1.config.json
+doorman init --provider cloudflare --config zone2.config.json
 ```
 
 ### Account-Level Rules
@@ -188,7 +188,7 @@ With an Account ID, you can create rules that apply across all zones:
 ### Rules Not Appearing
 
 - Check **Security → WAF → Custom rules** in the Cloudflare dashboard
-- Run `vercel-doorman sync --provider cloudflare --verbose` for detailed output
+- Run `doorman sync --provider cloudflare --verbose` for detailed output
 - Look for translation warnings — complex conditions may have been simplified
 
 ### Rate Limit Errors (429)

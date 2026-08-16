@@ -1,6 +1,6 @@
 # Cloudflare Migration
 
-Guide for migrating firewall rules from Vercel Firewall to Cloudflare WAF using Vercel Doorman.
+Guide for migrating firewall rules from Vercel Firewall to Cloudflare WAF using Doorman.
 
 ## Before You Begin
 
@@ -32,14 +32,14 @@ Guide for migrating firewall rules from Vercel Firewall to Cloudflare WAF using 
 ### 1. Back Up
 
 ```bash
-vercel-doorman backup
-vercel-doorman export --format json --output vercel-backup.json
+doorman backup
+doorman export --format json --output vercel-backup.json
 ```
 
 ### 2. Preview the Migration
 
 ```bash
-vercel-doorman migrate --from vercel --to cloudflare --dry-run
+doorman migrate --from vercel --to cloudflare --dry-run
 ```
 
 This shows which rules will migrate perfectly, which will be modified, and which can't migrate. No changes are made.
@@ -47,7 +47,7 @@ This shows which rules will migrate perfectly, which will be modified, and which
 ### 3. Generate the Cloudflare Config
 
 ```bash
-vercel-doorman migrate --from vercel --to cloudflare --output cloudflare.config.json
+doorman migrate --from vercel --to cloudflare --output cloudflare.config.json
 ```
 
 The generated file includes:
@@ -60,14 +60,14 @@ The generated file includes:
 Open `cloudflare.config.json` and review the translated rules, then:
 
 ```bash
-vercel-doorman validate --config cloudflare.config.json
-vercel-doorman status --config cloudflare.config.json
+doorman validate --config cloudflare.config.json
+doorman status --config cloudflare.config.json
 ```
 
 ### 5. Test in Staging
 
 ```bash
-vercel-doorman sync --config cloudflare.config.json --provider cloudflare
+doorman sync --config cloudflare.config.json --provider cloudflare
 ```
 
 Verify in the Cloudflare dashboard under **Security → WAF → Custom rules**.
@@ -75,8 +75,8 @@ Verify in the Cloudflare dashboard under **Security → WAF → Custom rules**.
 ### 6. Deploy to Production
 
 ```bash
-vercel-doorman sync --config cloudflare.config.json --provider cloudflare
-vercel-doorman status --config cloudflare.config.json
+doorman sync --config cloudflare.config.json --provider cloudflare
+doorman status --config cloudflare.config.json
 ```
 
 ### 7. Monitor
@@ -120,16 +120,16 @@ Rate limiting translates automatically, but review thresholds — Cloudflare's r
 ### Restore from Backup
 
 ```bash
-vercel-doorman backup --list
-vercel-doorman backup --restore backup-file.json
-vercel-doorman sync --provider vercel
+doorman backup --list
+doorman backup --restore backup-file.json
+doorman sync --provider vercel
 ```
 
 ### Reverse Migration
 
 ```bash
-vercel-doorman migrate --from cloudflare --to vercel --output vercel-restored.config.json
-vercel-doorman sync --config vercel-restored.config.json --provider vercel
+doorman migrate --from cloudflare --to vercel --output vercel-restored.config.json
+doorman sync --config vercel-restored.config.json --provider vercel
 ```
 
 > **Note:** Cloudflare → Vercel translation has some limitations. Review the output carefully.
