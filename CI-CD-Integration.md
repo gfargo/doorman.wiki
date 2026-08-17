@@ -134,10 +134,10 @@ doorman diff --format json
 
 ### Backup Before Deploy
 
-Create a backup before applying changes in production:
+Create a backup before applying changes in production. `backup` has no `--name` option — it always writes an auto-generated, timestamped filename (e.g. `firewall-backup-2024-01-01_00-00-00.json`) into the `--output`/`-o` directory (defaults to `./backups`):
 
 ```bash
-doorman backup --name "pre-deploy-$(date +%Y%m%d)"
+doorman backup --output ./backups/pre-deploy
 doorman sync
 ```
 

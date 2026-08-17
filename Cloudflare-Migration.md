@@ -1,5 +1,9 @@
 # Cloudflare Migration
 
+> **⚠️ Not yet available:** `doorman migrate` does not exist in the current CLI. It's a spec'd, unbuilt roadmap item ("Phase 6" in [RELEASE-2.0.md](https://github.com/gfargo/doorman/blob/main/RELEASE-2.0.md)). Running any `doorman migrate ...` command shown below will fail with `unknown command: migrate`.
+>
+> This page documents the *planned* automated migration workflow so you know what's coming. For migrating today, see [Manual Migration (Available Now)](#manual-migration-available-now) below — you'll use `doorman download`, hand-edit the config using the [[Configuration]] reference and the compatibility matrix below, then `doorman validate`/`doorman sync --provider cloudflare`.
+
 Guide for migrating firewall rules from Vercel Firewall to Cloudflare WAF using Doorman.
 
 ## Before You Begin
@@ -27,7 +31,39 @@ Guide for migrating firewall rules from Vercel Firewall to Cloudflare WAF using 
 | Environment conditions | ✅ | ❌ | Removed (Vercel-specific) |
 | JA3/JA4 fingerprints | ✅ | ❌ | Removed (Vercel-specific) |
 
-## Migration Steps
+## Manual Migration (Available Now)
+
+Until `doorman migrate` ships, migrate by hand using commands that exist today:
+
+### 1. Back Up and Download Your Current Vercel Config
+
+```bash
+doorman backup
+doorman download --provider vercel --config vercel-current.json
+```
+
+### 2. Hand-Translate to a Cloudflare Config
+
+Open `vercel-current.json` and, using the [[Configuration]] reference and the compatibility matrix above, write out the equivalent rules in a new file (e.g. `cloudflare.config.json`) with `"provider": "cloudflare"` and Cloudflare-shaped conditions/actions. This is the step the planned `migrate` command will eventually automate.
+
+### 3. Validate and Preview
+
+```bash
+doorman validate --config cloudflare.config.json
+doorman sync --config cloudflare.config.json --provider cloudflare --dry-run
+```
+
+### 4. Sync to a Staging Zone, Then Production
+
+```bash
+doorman sync --config cloudflare.config.json --provider cloudflare
+```
+
+Verify in the Cloudflare dashboard under **Security → WAF → Custom rules**, first against a staging zone/token if you have one, then repeat against production once you're confident.
+
+## Migration Steps (Planned — Not Yet Available)
+
+The rest of this page describes the automated `doorman migrate` workflow once it ships (see the roadmap warning at the top of this page).
 
 ### 1. Back Up
 
@@ -127,10 +163,7 @@ doorman sync --provider vercel
 
 ### Reverse Migration
 
-```bash
-doorman migrate --from cloudflare --to vercel --output vercel-restored.config.json
-doorman sync --config vercel-restored.config.json --provider vercel
-```
+Not automated yet either (same `doorman migrate` roadmap item). Use the same manual approach as the forward migration: `doorman download --provider cloudflare --config cloudflare-current.json`, hand-translate to a Vercel-shaped config, then `doorman validate`/`doorman sync --provider vercel`.
 
 > **Note:** Cloudflare → Vercel translation has some limitations. Review the output carefully.
 

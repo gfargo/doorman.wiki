@@ -19,7 +19,7 @@ npx @gfargo/doorman list 1
 npx @gfargo/doorman list 2 --format json
 
 # Provider-specific
-npx @gfargo/doorman list --provider cloudflare --verbose
+npx @gfargo/doorman list --provider cloudflare --debug
 ```
 
 ### `sync` — Deploy Configuration
@@ -79,9 +79,6 @@ npx @gfargo/doorman validate
 
 # Show detailed validation results
 npx @gfargo/doorman validate --verbose
-
-# Provider-specific validation
-npx @gfargo/doorman validate --provider cloudflare --strict
 ```
 
 **Options:**
@@ -242,8 +239,8 @@ npx @gfargo/doorman diff
 # JSON output for CI/CD
 npx @gfargo/doorman diff --format json
 
-# Cross-provider comparison
-npx @gfargo/doorman diff --source vercel --target cloudflare
+# Diff against a specific provider (compares your local config to that one remote — diff doesn't do cross-provider comparison)
+npx @gfargo/doorman diff --provider cloudflare
 ```
 
 ### `watch` — Continuous Sync

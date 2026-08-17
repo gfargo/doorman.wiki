@@ -2,7 +2,7 @@
 
 Complete guide for setting up Doorman with Cloudflare WAF.
 
-> **Status:** Cloudflare support is production-ready with comprehensive error handling, validation, and rule translation.
+> **Status:** Cloudflare support is in **beta** — actively developed, with comprehensive error handling, validation, and rule translation, but not yet as battle-tested as the stable Vercel Firewall support. Review changes carefully before applying to production.
 
 ## Prerequisites
 
@@ -65,13 +65,7 @@ CLOUDFLARE_ACCOUNT_ID=your_account_id_here
 
 ## Initialize Your Project
 
-```bash
-doorman init --provider cloudflare --interactive
-```
-
-This validates your credentials, tests API connectivity, and creates a configuration file.
-
-Or create `.doorman.json` manually:
+`doorman init` only supports Vercel today — it has no `--provider` flag and doesn't prompt for Cloudflare credentials. For Cloudflare, create `.doorman.json` manually:
 
 ```json
 {
@@ -90,18 +84,7 @@ Or create `.doorman.json` manually:
 
 ## Add Your First Rules
 
-Add a template or write rules by hand:
-
-```bash
-# Add bot protection
-doorman template add bad-bots --provider cloudflare
-
-# Add AI bot blocking
-doorman template add ai-bots --provider cloudflare
-
-# Add WordPress protection
-doorman template add wordpress --provider cloudflare
-```
+Write rules by hand in your Cloudflare-provider config (see [[Configuration]] for the rule format). `doorman template` doesn't take a `--provider` flag or an `add` subcommand — `doorman template <name>` (e.g. `doorman template bad-bots`) only exists today, and it generates Vercel-format rules, not Cloudflare ones, so it isn't a fit for a Cloudflare config yet.
 
 ## Deploy
 
@@ -132,12 +115,7 @@ doorman watch --provider cloudflare     # Auto-sync on file changes
 
 ### Multiple Zones
 
-Create separate config files per zone:
-
-```bash
-doorman init --provider cloudflare --config zone1.config.json
-doorman init --provider cloudflare --config zone2.config.json
-```
+Create separate config files per zone by hand (see [Initialize Your Project](#initialize-your-project) above), e.g. `zone1.config.json` and `zone2.config.json`, each with its own `providers.cloudflare.zoneId`.
 
 ### Account-Level Rules
 
@@ -188,7 +166,7 @@ With an Account ID, you can create rules that apply across all zones:
 ### Rules Not Appearing
 
 - Check **Security → WAF → Custom rules** in the Cloudflare dashboard
-- Run `doorman sync --provider cloudflare --verbose` for detailed output
+- Run `doorman sync --provider cloudflare --debug` for detailed output
 - Look for translation warnings — complex conditions may have been simplified
 
 ### Rate Limit Errors (429)
