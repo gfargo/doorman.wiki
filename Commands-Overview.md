@@ -188,7 +188,7 @@ npx @gfargo/doorman remove --name "Old Rule" --dry-run
 Add predefined rule templates to your configuration.
 
 ```bash
-# List available templates
+# Interactive: prompts you to select from the available templates
 npx @gfargo/doorman template
 
 # Add specific template
@@ -214,10 +214,9 @@ npx @gfargo/doorman init --interactive
 
 # With template
 npx @gfargo/doorman init security-focused
-
-# Cloudflare project
-npx @gfargo/doorman init --provider cloudflare --interactive
 ```
+
+`init` only supports Vercel today — it has no `--provider` flag and doesn't prompt for Cloudflare credentials. For a Cloudflare project, create `.doorman.json` manually (see [[Cloudflare Setup]]).
 
 Templates: `empty`, `basic`, `security-focused`
 
@@ -285,13 +284,11 @@ Displays an interactive setup guide for new users.
 
 ## Global Options
 
-These options are available on most commands:
-
-- `--config, -c` — Path to configuration file
-- `--provider` — Target provider (`vercel` or `cloudflare`)
-- `--token` — API token
-- `--verbose, -v` — Verbose output
-- `--help` — Show help
+- `--help` — Show help (every command)
+- `--config, -c` — Path to configuration file (every command except `list` and `setup`)
+- `--provider` — Target provider (`vercel` or `cloudflare`) — only on provider-aware commands: `list`, `sync`, `download`, `status`, `diff`, `watch`, `backup`, `export`
+- `--token` — Vercel API token (same provider-aware commands as `--provider`, plus their Cloudflare equivalents like `--apiToken`)
+- `--verbose, -v` — Detailed output — `validate` only
 
 ## Environment Variables
 

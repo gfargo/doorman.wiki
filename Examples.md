@@ -13,17 +13,23 @@ Block specific IP addresses or ranges:
   "ips": [
     {
       "ip": "192.168.1.100/32",
+      "hostname": "*",
       "action": "deny",
       "notes": "Known attacker"
     },
     {
       "ip": "10.0.0.0/8",
+      "hostname": "*",
       "action": "deny",
       "notes": "Internal range"
     }
   ]
 }
 ```
+
+`hostname` is required on every `ips[]` entry (use `"*"` to match all hosts).
+
+The linked full example below uses a different technique — `rules[]` with `ip_address` conditions — which gives you the full condition/action machinery (multiple IPs per rule, `actionDuration`, combining with other conditions) instead of the simpler dedicated `ips[]` array shown above. Both are valid; pick `ips[]` for simple allow/deny lists and `rules[]` conditions when you need more control.
 
 [View full example →](https://github.com/gfargo/doorman/blob/main/examples/ip-block.json)
 

@@ -182,7 +182,7 @@ This translates to: `(path starts with "/admin" AND method equals "POST") OR (IP
 |---|---|---|---|
 | `log` | Log only | ✅ | ✅ |
 | `deny` | Block request | ✅ | ✅ |
-| `allow` | Allow request | ✅ | ✅ |
+| `allow` | Allow request | ❌ (use `bypass`) | ✅ |
 | `challenge` | CAPTCHA challenge | ✅ | ✅ |
 | `bypass` | Skip other rules | ✅ | ✅ |
 | `rate_limit` | Rate limiting | ✅ | ✅ |

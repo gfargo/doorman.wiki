@@ -5,10 +5,10 @@ Doorman includes pre-built rule templates for common security patterns. Template
 ## Using Templates
 
 ```bash
-# List all available templates
+# Interactive: prompts you to select from the available templates
 npx @gfargo/doorman template
 
-# Add a specific template
+# Add a specific template directly
 npx @gfargo/doorman template <template-name>
 ```
 

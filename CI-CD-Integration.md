@@ -118,10 +118,10 @@ Never commit API tokens. Use your CI provider's secrets management:
 Always validate your configuration before deploying:
 
 ```bash
-doorman validate --strict
+doorman validate --verbose
 ```
 
-The `--strict` flag catches warnings that might indicate issues.
+`--verbose`/`-v` shows detailed validation results, including warnings.
 
 ### Dry Run in PRs
 

@@ -20,7 +20,7 @@ pnpm add @gfargo/doorman
 bun add @gfargo/doorman
 ```
 
-> **Tip:** Doorman 2.0 supports both Vercel Firewall and Cloudflare WAF. Use `--provider cloudflare` to target Cloudflare.
+> **Tip:** Doorman supports both Vercel Firewall (stable) and Cloudflare WAF (beta). Use `--provider cloudflare` to target Cloudflare.
 
 ## Existing Projects
 
@@ -122,7 +122,7 @@ Add rules directly to your config file:
 
 - **Condition Groups** — Define when rules trigger (AND within groups, OR between groups)
 - **Conditions** — Match criteria using `type`, `op`, and `value`
-- **Actions** — Define response (`deny`, `challenge`, `rateLimit`, `rewrite`)
+- **Actions** — Define response (`log`, `deny`, `challenge`, `bypass`, `rate_limit`, `redirect`)
 - **Metadata** — Rule information (`name`, `description`, `active`)
 
 For more examples and templates, visit the [examples folder on GitHub](https://github.com/gfargo/doorman/tree/main/examples).
