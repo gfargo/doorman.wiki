@@ -91,6 +91,7 @@ jobs:
         run: |
           doorman validate --config vercel.config.json
           doorman validate --config cloudflare.config.json
+          doorman validate --config fastly.config.json
 
       - name: Deploy to Vercel
         run: doorman sync --config vercel.config.json --provider vercel
@@ -101,6 +102,11 @@ jobs:
         run: doorman sync --config cloudflare.config.json --provider cloudflare
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+
+      - name: Deploy to Fastly
+        run: doorman sync --config fastly.config.json --provider fastly
+        env:
+          FASTLY_API_TOKEN: ${{ secrets.FASTLY_API_TOKEN }}
 ```
 
 ## Best Practices

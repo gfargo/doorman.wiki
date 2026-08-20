@@ -14,3 +14,5 @@
 - [[CI-CD Integration]]
 - [[Cloudflare Setup]]
 - [[Cloudflare Migration]]
+- [[Fastly Setup]]
+- [[Fastly Migration]]

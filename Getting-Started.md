@@ -20,7 +20,7 @@ pnpm add @gfargo/doorman
 bun add @gfargo/doorman
 ```
 
-> **Tip:** Doorman supports both Vercel Firewall (stable) and Cloudflare WAF (beta). Use `--provider cloudflare` to target Cloudflare.
+> **Tip:** Doorman supports Vercel Firewall (stable), Cloudflare WAF (beta), and Fastly Next-Gen WAF (beta). Use `--provider cloudflare` or `--provider fastly` to target them.
 
 ## Existing Projects
 
@@ -30,7 +30,7 @@ If you have an existing Vercel project with firewall rules, start by using the `
 npx @gfargo/doorman download
 ```
 
-This generates a `.doorman.json` file with your existing configuration. To pull your Cloudflare WAF configuration into the same project, run `npx @gfargo/doorman download --provider cloudflare`.
+This generates a `.doorman.json` file with your existing configuration. To pull your Cloudflare WAF or Fastly Next-Gen WAF configuration into the same project, run `npx @gfargo/doorman download --provider cloudflare` or `--provider fastly`.
 
 > **Note:** If you have an existing `vercel-firewall.config.json`, Doorman will still find and use it automatically. The new default filename is `.doorman.json` but both are supported.
 

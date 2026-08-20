@@ -20,6 +20,7 @@ npx @gfargo/doorman list 2 --format json
 
 # Provider-specific
 npx @gfargo/doorman list --provider cloudflare --debug
+npx @gfargo/doorman list --provider fastly
 ```
 
 ### `sync` — Deploy Configuration
@@ -35,6 +36,7 @@ npx @gfargo/doorman sync --token YOUR_TOKEN
 
 # Provider-specific
 npx @gfargo/doorman sync --provider cloudflare
+npx @gfargo/doorman sync --provider fastly
 npx @gfargo/doorman sync --provider vercel --config production.config.json
 ```
 
@@ -43,7 +45,7 @@ npx @gfargo/doorman sync --provider vercel --config production.config.json
 - `--projectId, -p` — Vercel Project ID
 - `--teamId, -t` — Vercel Team ID
 - `--token` — Vercel API token
-- `--provider` — Target provider (`vercel` or `cloudflare`)
+- `--provider` — Target provider (`vercel`, `cloudflare`, or `fastly`)
 
 ### `download` — Import Remote Configuration
 
@@ -61,6 +63,7 @@ npx @gfargo/doorman download 1
 
 # Provider-specific
 npx @gfargo/doorman download --provider cloudflare
+npx @gfargo/doorman download --provider fastly
 ```
 
 **Options:**
@@ -216,7 +219,7 @@ npx @gfargo/doorman init --interactive
 npx @gfargo/doorman init security-focused
 ```
 
-`init` only supports Vercel today — it has no `--provider` flag and doesn't prompt for Cloudflare credentials. For a Cloudflare project, create `.doorman.json` manually (see [[Cloudflare Setup]]).
+`init` only supports Vercel today — it has no `--provider` flag and doesn't prompt for Cloudflare or Fastly credentials. For a Cloudflare or Fastly project, create `.doorman.json` manually (see [[Cloudflare Setup]] or [[Fastly Setup]]).
 
 Templates: `empty`, `basic`, `security-focused`
 
@@ -225,6 +228,7 @@ Templates: `empty`, `basic`, `security-focused`
 ```bash
 npx @gfargo/doorman status
 npx @gfargo/doorman status --provider cloudflare
+npx @gfargo/doorman status --provider fastly
 ```
 
 Shows sync status, connection health, configuration health score, and pending changes.
@@ -240,6 +244,7 @@ npx @gfargo/doorman diff --format json
 
 # Diff against a specific provider (compares your local config to that one remote — diff doesn't do cross-provider comparison)
 npx @gfargo/doorman diff --provider cloudflare
+npx @gfargo/doorman diff --provider fastly
 ```
 
 ### `watch` — Continuous Sync
@@ -248,6 +253,7 @@ npx @gfargo/doorman diff --provider cloudflare
 npx @gfargo/doorman watch
 npx @gfargo/doorman watch --interval 2000
 npx @gfargo/doorman watch --provider cloudflare
+npx @gfargo/doorman watch --provider fastly
 ```
 
 Watches your config file for changes and automatically syncs.
@@ -286,8 +292,8 @@ Displays an interactive setup guide for new users.
 
 - `--help` — Show help (every command)
 - `--config, -c` — Path to configuration file (every command except `list` and `setup`)
-- `--provider` — Target provider (`vercel` or `cloudflare`) — only on provider-aware commands: `list`, `sync`, `download`, `status`, `diff`, `watch`, `backup`, `export`
-- `--token` — Vercel API token (same provider-aware commands as `--provider`, plus their Cloudflare equivalents like `--apiToken`)
+- `--provider` — Target provider (`vercel`, `cloudflare`, or `fastly`) — only on provider-aware commands: `list`, `sync`, `download`, `status`, `diff`, `watch`, `backup`, `export`
+- `--token` — Vercel API token (same provider-aware commands as `--provider`, plus their Cloudflare/Fastly equivalents like `--apiToken` and `--workspaceId`)
 - `--verbose, -v` — Detailed output — `validate` only
 
 ## Environment Variables
@@ -302,6 +308,8 @@ Instead of passing command-line arguments, set these environment variables:
 | `CLOUDFLARE_API_TOKEN` | Cloudflare API token |
 | `CLOUDFLARE_ZONE_ID` | Cloudflare zone ID |
 | `CLOUDFLARE_ACCOUNT_ID` | Cloudflare account ID |
+| `FASTLY_API_TOKEN` | Fastly API token |
+| `FASTLY_WORKSPACE_ID` | Fastly Next-Gen WAF workspace ID |
 | `DOORMAN_PROVIDER` | Default provider |
 
 ## Workflows

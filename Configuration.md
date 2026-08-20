@@ -43,6 +43,22 @@ Add the schema reference to your config file for editor autocompletion and valid
 }
 ```
 
+### Fastly Configuration
+
+```json
+{
+  "$schema": "https://doorman.griffen.codes/schema.json",
+  "provider": "fastly",
+  "providers": {
+    "fastly": {
+      "workspaceId": "workspace_abc123"
+    }
+  },
+  "rules": [],
+  "ips": []
+}
+```
+
 ### Multi-Provider Configuration
 
 ```json
@@ -57,6 +73,9 @@ Add the schema reference to your config file for editor autocompletion and valid
     "cloudflare": {
       "zoneId": "zone_abc123",
       "accountId": "acc_xyz789"
+    },
+    "fastly": {
+      "workspaceId": "workspace_abc123"
     }
   },
   "rules": [],
@@ -69,7 +88,7 @@ Add the schema reference to your config file for editor autocompletion and valid
 | Property | Type | Required | Description |
 |---|---|---|---|
 | `$schema` | string | No | JSON Schema URL for validation |
-| `provider` | string | No | Default provider (`"vercel"` or `"cloudflare"`) |
+| `provider` | string | No | Default provider (`"vercel"`, `"cloudflare"`, or `"fastly"`) |
 | `projectId` | string | Vercel Only | Vercel project ID |
 | `teamId` | string | Vercel Only | Vercel team ID (optional) |
 | `providers` | object | Multi-Provider | Provider-specific configurations |
@@ -145,48 +164,50 @@ This translates to: `(path starts with "/admin" AND method equals "POST") OR (IP
 
 ### Condition Types
 
-| Type | Description | Vercel | Cloudflare |
-|---|---|---|---|
-| `host` | Hostname | ✅ | ✅ |
-| `path` | URL path | ✅ | ✅ |
-| `method` | HTTP method | ✅ | ✅ |
-| `header` | HTTP header | ✅ | ✅ |
-| `query` | Query parameter | ✅ | ✅ |
-| `cookie` | Cookie value | ✅ | ✅ |
-| `user_agent` | User agent string | ✅ | ✅ |
-| `ip_address` | IP address | ✅ | ✅ |
-| `geo_country` | Country code | ✅ | ✅ |
-| `geo_continent` | Continent code | ✅ | ✅ |
-| `geo_city` | City name | ✅ | ✅ |
-| `protocol` | Protocol | ✅ | ✅ |
-| `scheme` | URL scheme | ✅ | ✅ |
-| `environment` | Deployment environment | ✅ | ❌ |
-| `region` | Vercel region | ✅ | ❌ |
+| Type | Description | Vercel | Cloudflare | Fastly |
+|---|---|---|---|---|
+| `host` | Hostname | ✅ | ✅ | ✅ |
+| `path` | URL path | ✅ | ✅ | ✅ |
+| `method` | HTTP method | ✅ | ✅ | ✅ |
+| `header` | HTTP header | ✅ | ✅ | ✅ Requires a `key` |
+| `query` | Query parameter | ✅ | ✅ | ✅ Requires a `key` |
+| `cookie` | Cookie value | ✅ | ✅ | ✅ Requires a `key` |
+| `user_agent` | User agent string | ✅ | ✅ | ✅ |
+| `ip_address` | IP address | ✅ | ✅ | ✅ |
+| `geo_country` | Country code | ✅ | ✅ | ✅ |
+| `geo_continent` | Continent code | ✅ | ✅ | ❌ |
+| `geo_city` | City name | ✅ | ✅ | ❌ |
+| `protocol` | Protocol | ✅ | ✅ | ❌ |
+| `scheme` | URL scheme | ✅ | ✅ | ✅ |
+| `environment` | Deployment environment | ✅ | ❌ | ❌ |
+| `region` | Vercel region | ✅ | ❌ | ❌ |
+
+On Fastly, `header`/`query`/`cookie` conditions translate to a multival condition block rather than a plain single condition — see [[Fastly Setup]].
 
 ### Operators
 
-| Operator | Description | Vercel | Cloudflare |
-|---|---|---|---|
-| `eq` | Equals | ✅ | ✅ |
-| `pre` | Starts with | ✅ | ✅ |
-| `suf` | Ends with | ✅ | ✅ |
-| `sub` | Contains | ✅ | ✅ |
-| `inc` | Is any of (array) | ✅ | ✅ |
-| `re` | Regex match | ✅ | ⚠️ Enterprise |
-| `ex` | Exists | ✅ | ✅ |
-| `nex` | Does not exist | ✅ | ✅ |
+| Operator | Description | Vercel | Cloudflare | Fastly |
+|---|---|---|---|---|
+| `eq` | Equals | ✅ | ✅ | ✅ |
+| `pre` | Starts with | ✅ | ✅ | ⚠️ Approximated (wildcard `like`, not a true prefix match) |
+| `suf` | Ends with | ✅ | ✅ | ⚠️ Approximated (wildcard `like`, not a true suffix match) |
+| `sub` | Contains | ✅ | ✅ | ✅ |
+| `inc` | Is any of (array) | ✅ | ✅ | ✅ |
+| `re` | Regex match | ✅ | ⚠️ Enterprise | ✅ |
+| `ex` | Exists | ✅ | ✅ | ⚠️ Only on header/query/cookie multival conditions |
+| `nex` | Does not exist | ✅ | ✅ | ⚠️ Only on header/query/cookie multival conditions |
 
 ### Actions
 
-| Action | Description | Vercel | Cloudflare |
-|---|---|---|---|
-| `log` | Log only | ✅ | ✅ |
-| `deny` | Block request | ✅ | ✅ |
-| `allow` | Allow request | ❌ (use `bypass`) | ✅ |
-| `challenge` | CAPTCHA challenge | ✅ | ✅ |
-| `bypass` | Skip other rules | ✅ | ✅ |
-| `rate_limit` | Rate limiting | ✅ | ✅ |
-| `redirect` | HTTP redirect | ✅ | ✅ |
+| Action | Description | Vercel | Cloudflare | Fastly |
+|---|---|---|---|---|
+| `log` | Log only | ✅ | ✅ | ⚠️ No dedicated action — maps to `allow` |
+| `deny` | Block request | ✅ | ✅ | ✅ |
+| `allow` | Allow request | ❌ (use `bypass`) | ✅ | ✅ |
+| `challenge` | CAPTCHA challenge | ✅ | ✅ | ✅ |
+| `bypass` | Skip other rules | ✅ | ✅ | ⚠️ No equivalent — maps to `allow` |
+| `rate_limit` | Rate limiting | ✅ | ✅ | ✅ Requires a pre-existing signal — see [[Fastly Setup]] |
+| `redirect` | HTTP redirect | ✅ | ✅ | ✅ |
 
 #### Rate Limiting
 
@@ -261,10 +282,17 @@ CLOUDFLARE_ZONE_ID="zone_abc123"
 CLOUDFLARE_ACCOUNT_ID="acc_xyz789"
 ```
 
+### Fastly
+
+```bash
+FASTLY_API_TOKEN="your_api_token"
+FASTLY_WORKSPACE_ID="workspace_abc123"
+```
+
 ### Provider Selection
 
 ```bash
-DOORMAN_PROVIDER="cloudflare"  # or "vercel"
+DOORMAN_PROVIDER="cloudflare"  # or "vercel" or "fastly"
 ```
 
 ## Best Practices
