@@ -12,6 +12,7 @@
 
 **Guides**
 - [[CI-CD Integration]]
+- [[Vercel Setup]]
 - [[Cloudflare Setup]]
 - [[Cloudflare Migration]]
 - [[Fastly Setup]]

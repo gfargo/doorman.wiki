@@ -134,5 +134,6 @@ A few things behave differently on Fastly than on Vercel/Cloudflare — worth kn
 
 - [[Getting Started]] — General Doorman setup
 - [[Configuration]] — Configuration file reference
+- [[Vercel Setup]] — Setting up the Vercel provider
 - [[Fastly Migration]] — Migrating from Vercel to Fastly
 - [[Commands Overview]] — Full CLI reference

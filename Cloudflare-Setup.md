@@ -194,5 +194,6 @@ Doorman has built-in retry logic, but if you hit persistent rate limits:
 
 - [[Getting Started]] — General Doorman setup
 - [[Configuration]] — Configuration file reference
+- [[Vercel Setup]] — Setting up the Vercel provider
 - [[Cloudflare Migration]] — Migrating from Vercel to Cloudflare
 - [[Commands Overview]] — Full CLI reference
