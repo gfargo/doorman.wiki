@@ -29,19 +29,19 @@ More detail: [finding your Project ID](https://vercel.com/docs/projects/project-
 
 ### Team ID
 
+Optional. Every Vercel account, including Hobby, is a team under the hood — leaving this blank resolves requests against your token's default team. Only set it explicitly if you belong to more than one team and want to target a non-default one.
+
 1. From your dashboard, select your team, then open Team Settings → General
 2. Find the Team ID there
 
-More detail: [finding your Team ID](https://vercel.com/docs/accounts/create-a-team#find-your-team-id).
-
-> **Required in practice**, even though some parts of the CLI's own help text and README describe it as optional for personal accounts. Today, `sync`/`status`/`diff`/`list`/`download`/`watch`/`backup`/`export` all fail outside of an interactive session if a team ID isn't resolved from config, environment, or a prompt. If you hit "Vercel team ID is required" and don't think you have one, check your dashboard for a personal team ID rather than assuming you can skip it.
+More detail: [finding your Team ID](https://vercel.com/docs/accounts#find-your-team-id).
 
 ## Configure Environment Variables
 
 ```bash
 export VERCEL_TOKEN="your_api_token_here"
 export VERCEL_PROJECT_ID="your_project_id_here"
-export VERCEL_TEAM_ID="your_team_id_here"
+export VERCEL_TEAM_ID="your_team_id_here"  # optional — see Team ID above
 ```
 
 Or create a `.env` file in your project root:
@@ -62,7 +62,7 @@ Unlike Cloudflare and Fastly, `doorman init` scaffolds Vercel configs directly:
 doorman init --interactive
 ```
 
-This walks you through Project ID and Team ID and writes a `.doorman.json` with them at the top level (the legacy, provider-implicit shape Vercel has always used):
+This asks for your Project ID, then whether you're on a team account before asking for a Team ID — answer no and it's left out entirely. Either way it writes a `.doorman.json` with the result at the top level (the legacy, provider-implicit shape Vercel has always used):
 
 ```json
 {
