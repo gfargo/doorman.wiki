@@ -111,6 +111,26 @@ doorman backup                          # Create a backup
 doorman watch --provider cloudflare     # Auto-sync on file changes
 ```
 
+## Managed Rule Groups
+
+Deploy a vendor-managed ruleset (Cloudflare Managed Ruleset, OWASP CRS, etc.) alongside your custom rules by adding `managedRules` to your config:
+
+```json
+{
+  "managedRules": [
+    {
+      "ruleset": "efb7b8c949ac4650a09736fc376e9aee",
+      "enabled": true,
+      "action": "log"
+    }
+  ]
+}
+```
+
+This example deploys Cloudflare's Managed Ruleset (that well-known id) with every rule downgraded to `log` — a safe way to see what it *would* block before enforcing anything. Drop the `action` override once you're ready to enforce, or use `overrides` to tune individual rules. Full field reference and an overrides example: [[Configuration#managed-rule-groups]].
+
+Managed rule groups deploy in Cloudflare's separate managed-rules phase, evaluated independently of your custom `rules` — no ordering interaction to think about between the two.
+
 ## Advanced Configuration
 
 ### Multiple Zones

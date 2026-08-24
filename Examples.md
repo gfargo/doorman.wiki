@@ -2,6 +2,8 @@
 
 Real-world configuration examples for common firewall scenarios. All examples are available in the [examples folder on GitHub](https://github.com/gfargo/doorman/tree/main/examples).
 
+> **Format note:** every `rules[]` example below uses the **legacy (Vercel-only) rule format** (`conditionGroup`/`active`/`mitigate.action`) — that's what the real files in `examples/` are written in today. If you're on Cloudflare or Fastly, don't copy these shapes directly; see [[Configuration#rules-unified-format]] for the format your config actually needs, and translate the condition/action using the field/operator/action tables there. The `ips[]` example is shape-compatible with both formats.
+
 ## Basic Protection
 
 ### IP Blocking
@@ -27,7 +29,7 @@ Block specific IP addresses or ranges:
 }
 ```
 
-`hostname` is required on every `ips[]` entry (use `"*"` to match all hosts).
+`hostname` is optional — include it for your own documentation/filtering, omit it to apply the block everywhere.
 
 The linked full example below uses a different technique — `rules[]` with `ip_address` conditions — which gives you the full condition/action machinery (multiple IPs per rule, `actionDuration`, combining with other conditions) instead of the simpler dedicated `ips[]` array shown above. Both are valid; pick `ips[]` for simple allow/deny lists and `rules[]` conditions when you need more control.
 

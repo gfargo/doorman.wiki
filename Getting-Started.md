@@ -87,7 +87,7 @@ npx @gfargo/doorman template ai-bots
 
 #### Manual Configuration
 
-Add rules directly to your config file:
+Add rules directly to your config file. This example uses the legacy (Vercel-only) rule format — if your config has a `provider`/`providers` field (required for Cloudflare/Fastly), use the unified format instead; see [[Configuration]] for both and how to tell which one your config needs.
 
 ```json
 {
