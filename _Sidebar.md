@@ -17,3 +17,4 @@
 - [[Cloudflare Migration]]
 - [[Fastly Setup]]
 - [[Fastly Migration]]
+- [[GCP Setup]]
