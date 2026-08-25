@@ -184,7 +184,7 @@ For "OR of AND-groups" logic (e.g. *(path starts with "/admin" AND method is POS
 | `host` | ✅ | ✅ | ✅ |
 | `method` | ✅ | ✅ | ✅ |
 | `header` | ✅ | ✅ requires `key` | ⚠️ requires `key`, else dropped/warned |
-| `query` | ✅ | ⚠️ `key` currently ignored — [#263](https://github.com/gfargo/doorman/issues/263) | ⚠️ requires `key`, else dropped/warned |
+| `query` | ✅ | ✅ `key` optional — scopes to one parameter when set | ⚠️ requires `key`, else dropped/warned |
 | `cookie` | ✅ | ✅ requires `key` | ⚠️ requires `key`, else dropped/warned |
 | `user_agent` | ✅ | ✅ | ✅ |
 | `referer` | ❌ dropped, warned | ✅ | ❌ dropped, warned |
@@ -198,22 +198,22 @@ For "OR of AND-groups" logic (e.g. *(path starts with "/admin" AND method is POS
 | Operator | Vercel | Cloudflare | Fastly |
 |---|---|---|---|
 | `eq` | ✅ | ✅ | ✅ |
-| `ne` | 🚨 silently becomes `eq` — [#261](https://github.com/gfargo/doorman/issues/261) | ✅ | ✅ |
+| `ne` | ✅ maps to `eq` + `neg: true` | ✅ | ✅ |
 | `contains` | ✅ | ✅ | ✅ |
-| `not_contains` | 🚨 silently becomes `eq` — [#261](https://github.com/gfargo/doorman/issues/261) | ✅ | ✅ |
+| `not_contains` | ✅ maps to `sub` + `neg: true` | ✅ | ✅ |
 | `starts_with` | ✅ | ✅ | ⚠️ wildcard approximation, not a true prefix match |
 | `ends_with` | ✅ | ✅ | ⚠️ wildcard approximation, not a true suffix match (identical mechanism to `starts_with`) |
 | `matches` (regex) | ✅ | ✅ | ⚠️ supported, but regex syntax may need adjustment — always warned |
 | `in` | ✅ | ✅ | ✅ |
-| `not_in` | 🚨 silently becomes `eq` — [#261](https://github.com/gfargo/doorman/issues/261) | ✅ | ✅ |
-| `gt` | 🚨 silently becomes `eq` — [#261](https://github.com/gfargo/doorman/issues/261) | ✅ | ⚠️ boundary-inclusive approximation (`greater_equal`) |
-| `ge` | 🚨 silently becomes `eq` — [#261](https://github.com/gfargo/doorman/issues/261) | ✅ | ✅ |
-| `lt` | 🚨 silently becomes `eq` — [#261](https://github.com/gfargo/doorman/issues/261) | ✅ | ⚠️ boundary-inclusive approximation (`lesser_equal`) |
-| `le` | 🚨 silently becomes `eq` — [#261](https://github.com/gfargo/doorman/issues/261) | ✅ | ✅ |
+| `not_in` | ✅ maps to `inc` + `neg: true` | ✅ | ✅ |
+| `gt` | ⚠️ no numeric-comparison operator exists — dropped, warned | ✅ | ⚠️ boundary-inclusive approximation (`greater_equal`) |
+| `ge` | ⚠️ no numeric-comparison operator exists — dropped, warned | ✅ | ✅ |
+| `lt` | ⚠️ no numeric-comparison operator exists — dropped, warned | ✅ | ⚠️ boundary-inclusive approximation (`lesser_equal`) |
+| `le` | ⚠️ no numeric-comparison operator exists — dropped, warned | ✅ | ✅ |
 | `exists` | ✅ | ✅ | ⚠️ only on keyed fields (`header`/`query`/`cookie`) |
 | `not_exists` | ✅ | ✅ | ⚠️ only on keyed fields (`header`/`query`/`cookie`) |
 
-> ⚠️ **Known bug, not a documentation gap:** the 🚨 rows above are not "unsupported" in the safe sense of being rejected or dropped with a warning — Vercel's translator currently mis-maps all seven of these operators to plain `eq` **silently**, which can invert a rule's intent (e.g. `ne` — "is not" — becomes "is"). Tracked in [#261](https://github.com/gfargo/doorman/issues/261). Until that's fixed, avoid these seven operators in any config targeting Vercel; they all work correctly on Cloudflare.
+`ne`/`not_contains`/`not_in` are fully supported on Vercel via its positive-operator-plus-`neg`-flag model (the same mechanism `not_exists`'s `nex` already uses) — [#261](https://github.com/gfargo/doorman/issues/261) fixed these three, which previously mis-mapped silently to plain `eq`. `gt`/`ge`/`lt`/`le` remain a genuine platform gap, not a bug: Vercel's operator vocabulary has no numeric-comparison concept at all, so a condition using one of these four is dropped with a warning rather than synced incorrectly.
 
 ### Action Support
 
@@ -225,10 +225,10 @@ For "OR of AND-groups" logic (e.g. *(path starts with "/admin" AND method is POS
 | `bypass` | ✅ | ✅ | ⚠️ no equivalent, maps to `allow` |
 | `rate_limit` | ⚠️ silently becomes a plain rule with no rate-limit effect if `rateLimit` is omitted | ⚠️ silently becomes a plain `block` rule with no rate-limit effect if `rateLimit` is omitted | ✅ throws if `rateLimit` is missing; requires a pre-existing Fastly Signal named `doorman-rate-limit-<ruleId>` that doorman does not create for you |
 | `redirect` | ⚠️ silently becomes a rule with no redirect target if `redirect` is omitted; `statusCode`/`preserveQueryString` are silently dropped even when present | ⚠️ silently becomes a rule with no redirect target if `redirect` is omitted | ✅ falls back to `allow` (warned) if `redirect` is missing, otherwise fully supported |
-| `allow` | 🚨 not a valid native Vercel action — [#262](https://github.com/gfargo/doorman/issues/262) | ✅ | ✅ |
-| `block` | 🚨 not a valid native Vercel action — [#262](https://github.com/gfargo/doorman/issues/262) | ✅ (same as `deny`) | ✅ (same as `deny`) |
+| `allow` | ✅ mapped to `bypass` (Vercel has no native `allow`) | ✅ | ✅ |
+| `block` | ✅ mapped to `deny` (Vercel has no native `block`) | ✅ (same as `deny`) | ✅ (same as `deny`) |
 
-Use `bypass` (not `allow`) and `deny` (not `block`) in Vercel-targeted configs until [#262](https://github.com/gfargo/doorman/issues/262) is fixed.
+[#262](https://github.com/gfargo/doorman/issues/262) fixed `allow`/`block` reaching Vercel's API as an invalid native action value — both are now automatically mapped to their nearest Vercel equivalent, so either spelling works in a Vercel-targeted config.
 
 #### Rate Limiting
 
